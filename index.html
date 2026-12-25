@@ -22,6 +22,23 @@ section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;disp
 <aside><div class=tools><button id=lookup>한자 사전</button><button class=solid id=interpret>AI 한시 해석</button><button id=books>독법 찾기</button></div><div id=lex></div><div id=sourceNote></div><div id=read>
 <img id=scenery src="orbit.svg" alt=""><div id=tag class=tag></div><h1 id=title></h1><div id=signature></div><div id=verses></div><div class="row foot"><button id=play class=solid>▷ 경로 따라 읽기</button><button id=reverse>⇄ 거꾸로 읽기</button><button id=copy>복사</button></div><p><small>제목과 한국어 풀이는 감상을 위한 현대 의역입니다.</small></p></div>
 <div id=free class=hidden><div id=linHead></div><div class=tag>自由　·　자유 탐색</div><h1>나만의 경로</h1><p id=freeHelp>첫 글자와 끝 글자를 누르면 가로·세로·대각선 사이가 채워져요. 마지막 글자에서 방향을 꺾어 이어 갈 수도 있어요.</p><div class=actions><button id=oneCell aria-pressed=false>한 칸씩 선택</button><button id=undo>한 칸 취소</button><button id=flip>순서 반전</button><button id=reset>비우기</button><button id=save>복사</button><select id=size aria-label=구절길이><option>7언</option><option>6언</option><option>5언</option><option>4언</option><option>3언</option></select></div><p id=status></p><div id=output></div></div></aside></main>
+<style>
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(8px,2vw,18px);margin:23px 0 8px}
+.plates button{padding:0;cursor:zoom-in;align-self:start;color:var(--gold);font:15px/1.6 var(--serif);position:relative}
+.essay .plates img{display:block;width:100%;height:auto;max-height:none;margin:0 0 8px;border-radius:4px}
+.plates button:after{content:"⤢";position:absolute;right:5px;top:5px;background:#0b1529df;color:#fff;font:20px/28px system-ui;border-radius:50%;width:28px}
+.plates button:hover img{outline:2px solid var(--gold)}
+.plateHelp{display:block;text-align:center;color:var(--sub)}
+#plateViewer{width:min(96vw,1120px);height:min(94dvh,1000px);max-width:none;max-height:none;padding:0;overflow:hidden;background:#091222}
+#plateViewer[open]{display:flex;flex-direction:column}
+.plateBar{display:flex;align-items:center;gap:6px;padding:10px;color:var(--gold);font-size:15px}
+.plateBar span{margin-right:auto}
+.plateBar button{padding:7px 10px;border:1px solid var(--line);border-radius:5px;white-space:nowrap}
+#plateScroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
+#plateImage{display:block;width:100%;height:100%;object-fit:contain}
+#plateImage.big{width:max(200%,900px);height:auto;max-width:none;max-height:none}
+@media(max-width:500px){.plates button{font-size:13px}.plateBar{font-size:14px}}
+</style>
 <dialog id=info aria-labelledby=aboutTitle>
 <div class="row toc"><span>전시 안내</span><button id=methodJump>독법 안내 ↓</button><button onclick="$('info').close()" aria-label="소개 닫기">닫기　×</button></div>
 <div class=essay>
@@ -30,6 +47,11 @@ section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;disp
 <h1 id=aboutTitle>한 폭의 비단, 수천 갈래의 시</h1>
 <p class=lead>중국 시인 소혜의 《선기도》는 한 편의 시를 어디서부터 읽어야 하는지, 그 익숙한 질문에 수천 가지 답을 내놓습니다.</p>
 <p>회문시(回文詩)는 글자의 순서를 거꾸로 바꾸어도 시가 됩니다. 소혜는 여기에 한 차원을 더했습니다. 가로와 세로가 만나는 하나의 2차원 문자 배열에 수천 편의 시가 겹쳐 있습니다. 같은 글자도 어느 길로 들어오고 나가느냐에 따라 다른 시의 한 부분이 됩니다. 독자가 눈길을 어디로 옮기느냐에 따라 한 폭의 비단에서 다른 목소리가 들립니다.</p>
+<div class="plates" role="group" aria-label="선기도 원문 이미지">
+<button aria-label="독법을 표시한 선기도 확대"><img src="seongido-paths.jpg" width="900" height="797" alt="갈색 바탕의 선기도 위에 노란 화살표와 색 테두리로 표시한 읽기 경로"><span>독법을 표시한 선기도</span></button>
+<button aria-label="색으로 구분한 선기도 확대"><img src="seongido-colors.jpg" width="750" height="680" alt="흰 바탕에 붉은색과 검은색, 푸른색 글자로 구역을 나눈 선기도"><span>색으로 구분한 선기도</span></button>
+</div>
+<small class="plateHelp">사진을 누르면 크게 볼 수 있습니다.</small>
 <div class=pair>
 <button data-poem="2"><small>정방향　→</small><span class=han>琴清流楚激弦商</span>거문고 소리로 시작해 그리움에 닿습니다.</button>
 <button data-poem="3"><small>역방향　←</small><span class=han>傷慘懷慕增憂心</span>그리움에서 출발해 거문고 소리로 돌아옵니다.</button>
@@ -105,6 +127,32 @@ section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;disp
 <button class=solid data-poem="0">가운데 여덟 글자부터 읽기</button>
 </div></dialog>
 
+<dialog id="plateViewer" aria-labelledby="plateName">
+<div class="plateBar"><span id="plateName"></span><button id="plateZoom" aria-pressed="false">확대</button><button aria-label="사진 닫기" autofocus onclick="this.closest('dialog').close()">닫기 ×</button></div>
+<div id="plateScroll" tabindex="0"><img id="plateImage" alt=""></div>
+</dialog>
+<script>
+(()=>{
+ const viewer=document.getElementById('plateViewer'),photo=document.getElementById('plateImage'),zoom=document.getElementById('plateZoom'),pane=document.getElementById('plateScroll')
+ function scale(big){
+   photo.classList.toggle('big',big)
+   zoom.textContent=big?'맞춤':'확대'
+   zoom.setAttribute('aria-pressed',String(big))
+   pane.scrollLeft=(pane.scrollWidth-pane.clientWidth)/2
+   pane.scrollTop=(pane.scrollHeight-pane.clientHeight)/2
+ }
+ document.querySelectorAll('.plates button').forEach(btn=>btn.onclick=()=>{
+   const img=btn.querySelector('img')
+   photo.src=img.src
+   photo.alt=img.alt
+   document.getElementById('plateName').textContent=btn.textContent
+   viewer.showModal()
+   scale(false)
+ })
+ zoom.onclick=()=>scale(!photo.classList.contains('big'))
+ viewer.onclick=e=>{if(e.target===viewer)viewer.close()}
+})()
+</script>
 <dialog id=browse><button style="float:right" onclick="$('browse').close()">닫기</button><h2>독법 자료실</h2>
 <select id=collection aria-label="자료 종류"></select><input type=search id=query placeholder="한자 · 한글 독음 · 번호 검색" aria-label=검색>
 <div id=summary></div><details><summary>해설을 읽는 법과 전통 기록 7,958편</summary>
