@@ -1,0 +1,122 @@
+<!doctype html><html lang=ko><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>선기도 · 소혜의 회문시</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#292920;font:16px system-ui;word-break:keep-all}button,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:hover,select:hover{color:#aa3929}button:disabled{opacity:.35;cursor:default}header,main{width:min(94%,1220px);margin:auto}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{padding:19px 0;border-bottom:1px solid #bcb7a7}strong,h1,h2,.han,#grid,.verse{font-family:'Songti SC','Batang','Nanum Myeongjo',serif}strong{font-size:25px;letter-spacing:3px}small,nav,button,select{font-size:14px}small{color:#746d5f}strong i{background:#aa3a29;color:white;font:19px serif;padding:5px 3px 5px 6px;border-radius:4px;margin-right:11px}main{display:grid;grid-template-columns:1.43fr 1fr;gap:5%;padding:26px 0}nav button{padding:8px 14px;border-radius:30px}button.on{background:#303c34;color:white}#scroll{overflow:auto;border:1px solid #bfb6a2;background:#fffdf7;padding:6px;margin:14px 0;box-shadow:0 5px 18px #6753200a}#grid{display:grid;grid-template-columns:repeat(29,1fr);container-type:inline-size}#grid button{font:inherit;font-size:2.56cqw;aspect-ratio:1;line-height:1;padding:0;border-radius:2px}#grid button:hover{background:#eadbc4}#grid button.sel{background:#b43c29;color:white!important}#grid button.mark{background:#263f36;color:white!important}.red{color:#b13d28}.blue{color:#296980}.gold{color:#926515}.green{color:#22604e}.zoom button,.arrow{width:34px;height:34px;border:1px solid #cec7b8;border-radius:50%;font-size:19px}aside{min-width:0}select{max-width:68%;padding:8px 4px}#scenery{width:100%;height:108px;display:block;margin-top:12px}h1{font-size:clamp(25px,2.25vw,34px);font-weight:500;margin:10px 0 12px}.tag{color:#9e3423;letter-spacing:1px;font-size:14px}.verse{padding:13px 0;border-bottom:1px solid #dcd6c9;cursor:pointer;line-height:1.6;font-size:17px}.han{font-size:21px;letter-spacing:3px}.verse small{letter-spacing:1px;margin-left:10px;display:inline-block}.active{background:#ede9db}.foot{margin-top:16px;flex-wrap:wrap}.solid{padding:10px 16px;background:#a33726;color:white;border-radius:5px}.solid:hover{background:#872c1c;color:white}dialog{background:#fffdf7;color:inherit;max-width:min(92%,560px);border:1px solid #ccc;padding:26px;line-height:1.75}dialog::backdrop{background:#29282066}a{color:#994235}p{line-height:1.75}#free{overflow-wrap:anywhere;word-break:break-all}.hidden{display:none!important}#free .han{line-height:1.8}.actions{display:flex;flex-wrap:wrap;gap:9px}.actions button{border:1px solid #c5bcaa;padding:8px;border-radius:5px}
+@media(max-width:840px){main{grid-template-columns:1fr;gap:24px;max-width:660px;padding-top:14px}header{padding:13px 0}strong{font-size:21px}nav{gap:0}nav button{padding:8px 10px}#scenery{height:72px}#scroll{margin:9px 0}aside{padding-bottom:45px}#hint{font-size:13px}.verse{font-size:16px}header small{display:none}.zoom{gap:4px}.verse small{font-size:13px}}
+section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;display:flex;flex-wrap:wrap;gap:7px}.tools button,#browse button:not(.item),#ai button{border:1px solid #b7b5a9;padding:9px 13px;border-radius:6px}#lex{padding:12px 15px;border-left:3px solid #ad4833;background:#efece2;line-height:1.65;font-size:15px}#lex b{font:21px serif;color:#983329}#lex small{display:block}#lex a{float:right;font-size:13px}#browse{width:min(94%,710px);max-width:none}dialog{max-height:90dvh}#browse select,input,textarea{background:#fffefa;border:1px solid #ccc;padding:9px;border-radius:5px;max-width:100%;font:16px system-ui;width:100%;margin:4px 0}#results{max-height:40vh;overflow:auto}.item{display:block;text-align:left;width:100%;padding:11px 0;border-bottom:1px solid #ddd;font:17px serif;word-break:break-all}.item small{display:block}#answer,#promptText{white-space:pre-wrap;word-break:break-word;font:16px/1.7 system-ui}.entry{font:20px serif;padding:4px;border-bottom:1px dotted #c4a996}.entry:hover{background:#eddcc9}#sourceNote{line-height:1.6;word-break:break-all}#sourceNote button{padding:5px 10px;border:1px solid #bbb;margin:5px}details{font-size:14px;line-height:1.6;margin:8px 0}summary{cursor:pointer}#lex:empty,#sourceNote:empty{display:none}#lex{margin-top:9px}#ai{width:min(94%,640px);max-width:none}#ai textarea{height:110px}#ai button{margin:4px 2px}#free .verse{cursor:auto}
+@media(max-width:600px){header{flex-wrap:wrap;padding:8px 0}nav button{font-size:13px;padding:8px}strong{font-size:18px;letter-spacing:1px}strong i{margin-right:5px;font-size:16px}dialog{padding:16px}#scroll{max-height:55vh}.tools button{padding:8px;font-size:13px}main{gap:10px}#hint{min-width:0}.zoom{flex-shrink:0}}
+#chooser{padding-bottom:7px;border-bottom:1px solid #dcd6c9;margin-bottom:7px}
+#list{font-size:17px;font-weight:600;min-width:55%;padding-left:0}
+#where{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0;font-size:14px;color:#554f43}
+#where span{display:inline-flex;align-items:center;gap:5px}
+#where span:before{content:'';background:var(--ink);width:11px;height:11px;border-radius:3px}
+#where b{font-weight:500;margin-right:auto}
+#grid button.first{background:#006253;color:white!important}
+#grid button.last{background:#35315e;color:white!important}
+#grid button.mark{box-shadow:inset 0 0 0 2px #edb74b}
+#scroll.fit{max-height:none;width:min(100%,max(310px,calc(100svh - 245px)));margin:8px auto}
+@media(max-width:840px){#scroll.fit{width:min(100%,max(300px,calc(100svh - 198px)))}#where{font-size:13px;gap:7px}#list{font-size:16px}#chooser{margin-bottom:4px}#hint{font-size:12px}}
+</style><link rel=stylesheet href="gallery.css">
+<header><div><strong><svg width="42" height="42" viewBox="-22 -22 44 44" fill="none" stroke="currentColor"><circle r="16"/><circle r="19" stroke-dasharray="1 4"/><ellipse rx="9" ry="21" transform="rotate(45)"/><path d="M0 -12L2 -2L10 0L2 2L0 12L-2 2L-10 0L-2 -2Z" fill="currentColor"/></svg>선기도</strong> <small>璇 璣 圖</small></div><nav><button onclick="info.showModal();info.scrollTop=0">소개</button><button id=guide class=on>추천 시</button><button id=straight>구역별 직선</button><button id=explore>자유 탐색</button><button id=library>자료실</button></nav></header>
+<main><section><div id=linear class=hidden><div class=row><select id=zone aria-label="구역 선택"></select><select id=track aria-label="직선 선택"></select></div><div id=dirs></div><div id=coord></div></div><div id=chooser><div class=row><select id=list aria-label="추천 시 선택"></select><div class=row><small id=count></small><button id=prev class=arrow aria-label=이전>‹</button><button id=next class=arrow aria-label=다음>›</button></div></div><div id=where></div></div><div class=row><small id=hint>시구를 누르면 글자 위치가 표시됩니다.</small><div class="row zoom"><button id=minus aria-label="축소">−</button><button id=scale style="width:auto;border:none;font:14px system-ui">100%</button><button id=plus aria-label="확대">+</button></div></div>
+<div id=scroll><div id=plot><div id=grid></div><svg id=threads viewBox="0 0 2900 2900" aria-hidden="true"></svg></div></div><div class=row><small>29 × 29　·　《경화연》 제41회</small><button id=sound>한글 독음 보기</button></div></section>
+<aside><div class=tools><button id=lookup>한자 사전</button><button class=solid id=interpret>AI 한시 해석</button><button id=books>독법 찾기</button></div><div id=lex></div><div id=sourceNote></div><div id=read>
+<img id=scenery src="orbit.svg" alt=""><div id=tag class=tag></div><h1 id=title></h1><div id=signature></div><div id=verses></div><div class="row foot"><button id=play class=solid>▷ 경로 따라 읽기</button><button id=reverse>⇄ 거꾸로 읽기</button><button id=copy>복사</button></div><p><small>제목과 한국어 풀이는 감상을 위한 현대 의역입니다.</small></p></div>
+<div id=free class=hidden><div id=linHead></div><div class=tag>自由　·　자유 탐색</div><h1>나만의 경로</h1><p id=freeHelp>첫 글자와 끝 글자를 누르면 가로·세로·대각선 사이가 채워져요. 마지막 글자에서 방향을 꺾어 이어 갈 수도 있어요.</p><div class=actions><button id=oneCell aria-pressed=false>한 칸씩 선택</button><button id=undo>한 칸 취소</button><button id=flip>순서 반전</button><button id=reset>비우기</button><button id=save>복사</button><select id=size aria-label=구절길이><option>7언</option><option>6언</option><option>5언</option><option>4언</option><option>3언</option></select></div><p id=status></p><div id=output></div></div></aside></main>
+<dialog id=info aria-labelledby=aboutTitle>
+<div class="row toc"><span>전시 안내</span><button id=methodJump>독법 안내 ↓</button><button onclick="$('info').close()" aria-label="소개 닫기">닫기　×</button></div>
+<div class=essay>
+<img src="orbit.svg" alt="북두칠성의 일곱 별과 겹쳐 도는 천구의 궤도">
+<div class=tag>蘇蕙　·　STAR GAUGE</div>
+<h1 id=aboutTitle>한 폭의 비단, 수천 갈래의 시</h1>
+<p class=lead>중국 시인 소혜의 《선기도》는 한 편의 시를 어디서부터 읽어야 하는지, 그 익숙한 질문에 수천 가지 답을 내놓습니다.</p>
+<p>회문시(回文詩)는 글자의 순서를 거꾸로 바꾸어도 시가 됩니다. 소혜는 여기에 한 차원을 더했습니다. 가로와 세로가 만나는 하나의 2차원 문자 배열에 수천 편의 시가 겹쳐 있습니다. 같은 글자도 어느 길로 들어오고 나가느냐에 따라 다른 시의 한 부분이 됩니다. 독자가 눈길을 어디로 옮기느냐에 따라 한 폭의 비단에서 다른 목소리가 들립니다.</p>
+<div class=pair>
+<button data-poem="2"><small>정방향　→</small><span class=han>琴清流楚激弦商</span>거문고 소리로 시작해 그리움에 닿습니다.</button>
+<button data-poem="3"><small>역방향　←</small><span class=han>傷慘懷慕增憂心</span>그리움에서 출발해 거문고 소리로 돌아옵니다.</button>
+</div>
+<small>각 첫 구를 누르면 같은 28자를 서로 다른 방향으로 읽을 수 있습니다.</small>
+<h2>01　시평의 시인, 소혜</h2>
+<p>소혜(蘇蕙)의 자는 약란(若蘭)입니다. 《진서》 열녀전은 그를 시평(始平) 출신으로 글을 잘 짓는 사람이라 소개합니다. 전진의 부견이 다스리던 때, 진주자사였던 남편 두도(竇滔)가 유사(流沙)로 유배되자 그를 그리워하며 비단에 회문시를 짜서 보냈다고 전합니다. 정확한 제작 연도는 확인되지 않습니다. <a href="https://ctext.org/wiki.pl?chapter=803988&amp;if=gb" target=_blank rel=noopener>《진서》 권96 ↗</a></p>
+<dl>
+<dt>작품명</dt><dd>선기도 璇璣圖 · Star Gauge</dd>
+<dt>작가</dt><dd>소혜 蘇蕙 · 자 약란 若蘭</dd>
+<dt>제작 시기</dt><dd>4세기, 중국 오호십육국 시대의 전진</dd>
+<dt>배열</dt><dd>가로 29칸 × 세로 29칸 = 841칸</dd>
+<dt>글자 수</dt><dd>《진서》 기록 840자 · 이 전시의 판본 841자</dd>
+<dt>시의 형식</dt><dd>한 구가 3자, 4자, 5자, 6자 또는 7자인 회문시</dd>
+</dl>
+<h2>02　빈자리 하나가 마음이 되기까지</h2>
+<div class=heartCompare><div>平始璇<br>蘇<span>　</span>璣<br>氏詩圖</div><small>→</small><div>平始璇<br>蘇<span>心</span>璣<br>氏詩圖</div></div>
+<p>841칸에서 840자를 빼면 한 칸이 남습니다. 원래 비어 있던 한가운데에 후대 사람이 ‘마음 심(心)’을 더했다는 이야기가 전합니다. 《진서》가 직접 전하는 것은 840자라는 수입니다. 처음부터 어느 칸이 비었는지, 누가 언제 心을 더했는지는 그 기록만으로 알 수 없습니다. 위 그림은 전승을 설명하기 위한 재구성입니다. <a href="https://www.whysb.org/whysb/20200420/html/page_05_content_000.htm" target=_blank rel=noopener>중앙 글자에 관한 전승 ↗</a></p>
+<p>가운데를 남기고 주위 여덟 글자를 읽으면 <b>璇璣圖 始平 蘇氏 詩</b>, 곧 ‘선기도, 시평 출신 소씨의 시’가 됩니다. 그 둘레를 한 겹 더 넓혀 보세요. 이번에는 한 구의 끝 글자가 다음 구의 시작으로 돌아옵니다.</p>
+<div class=pair><button data-poem="0">01　중앙의 서명 읽기 ↗</button><button data-poem="1">02　끝과 시작이 없는 시 ↗</button></div>
+<h2>03　수천 편을 어떻게 세었을까</h2>
+<p>명나라 강만민은 《선기도시독법》 범례에서 기종이 읽어 낸 3,752편에 자신이 더 찾은 4,206편을 더합니다.</p>
+<div class=equation>3,752 + 4,206 = 7,958편</div>
+<p>이 숫자는 두 사람이 각자의 규칙으로 읽어 낸 시의 합계입니다. 아무 경로나 시가 된다는 뜻도, 소혜가 그 모든 독법을 의도했다는 증거도 아닙니다. 이 전시의 자료실에는 복원한 시와 규칙을 실험한 경로, 짧은 구절이 함께 있어 각각 구분해 두었습니다. <a href="https://zh.wikisource.org/wiki/璇璣圖詩讀法_(四庫全書本)" target=_blank rel=noopener>《선기도시독법》 ↗</a></p>
+<h2>04　수학자의 눈으로 읽기</h2>
+<p>같은 글자가 가로로 읽을 때는 한 시의 끝에, 세로로 읽을 때는 다른 시의 한가운데에 놓입니다. 수많은 경로에서 동시에 좋은 시가 되려면 글자를 어떻게 배열해야 할까요?</p>
+<p>이를 <b>2차원 제약 조건 최적화 문제</b>로 표현해 봅시다. 29행 29열의 격자를 <i>X</i>, 그 안의 <i>i</i>행 <i>j</i>열에 놓인 글자를 <i>X<sub>ij</sub></i>라고 둡니다.</p>
+<div class="equation mathLine"><i>X</i> = (<i>X<sub>ij</sub></i>)　 1 ≤ <i>i</i>, <i>j</i> ≤ 29</div>
+<p>읽을 경로를 <i>N</i>개 정합니다. 그중 <i>k</i>번째 경로를 따라 배열 <i>X</i>에서 읽은 글자열을 <i>P<sub>k</sub></i>라 쓰면, 우리가 최대화하고 싶은 값은 다음과 같습니다.</p>
+<div class="equation objective" role="math" aria-label="배열 X에 대해 k가 1부터 N까지, 알파 G, 베타 S, 감마 R, 델타 E의 경로별 가중합을 모두 더한 값의 최댓값">
+<span class="op">max<sub>X</sub></span><span class="op sum"><sup>N</sup>∑<sub>k=1</sub></span>
+<span class="terms"><span>αG(P<sub>k</sub>) + βS(P<sub>k</sub>)</span> <span>+ γR(P<sub>k</sub>) + δE(P<sub>k</sub>)</span></span></div>
+<dl><dt>G · 문법</dt><dd>글자의 순서가 한문의 어법에 맞는가?</dd>
+<dt>S · 의미</dt><dd>앞 구절의 뜻이 다음 구절로 자연스럽게 이어지는가?</dd>
+<dt>R · 운율</dt><dd>리듬이 살아 있고 운을 맞출 자리에서 소리가 어울리는가?</dd>
+<dt>E · 정서</dt><dd>시작부터 끝까지 감정의 흐름이 한 편의 시로 완결되는가?</dd></dl>
+<p><b>α, β, γ, δ</b>는 각 항목에 얼마나 무게를 둘지 정하는 가중치입니다. <b>∑</b>는 경로마다 구한 점수를 모두 더하라는 뜻이고, <b>max<sub>X</sub></b>는 허용된 글자 배열 가운데 그 합이 가장 큰 값을 찾으라는 뜻입니다.</p>
+<p>가령 특정 구절들의 끝 글자가 같은 운에 속해야 한다는 조건을 걸 수 있습니다. 각 경로가 따로라면 시마다 운자를 고르면 되지만, 두 경로가 한 칸을 공유하면 그 자리에 놓을 글자는 하나뿐입니다. 그래서 여러 편의 시를 함께 풀어야 합니다.</p>
+<p><small>이 식은 작품의 구조를 설명하기 위한 현대적 모형입니다. 실제로 계산하려면 후보 글자와 경로, 제약 조건, 점수를 매기는 기준을 정해야 합니다. 소혜가 이 식으로 작시했다는 기록은 확인되지 않습니다.</small></p>
+<h2>05　왜 이름이 선기도일까</h2>
+<p>‘선기(璇璣)’는 옛 천문 관측 기구를 뜻하며, 북두칠성에서 국자의 몸통을 이루는 첫 네 별을 가리키기도 합니다. ‘도(圖)’는 그림이나 도표를 뜻합니다. 영어로도 이 작품은 <i>Star Gauge</i>라고 소개됩니다. <a href="https://dict.revised.moe.edu.tw/dictView.jsp?ID=112197" target=_blank rel=noopener>대만 교육부 사전 ↗</a></p>
+<p>별들이 하늘의 한 점을 중심으로 도는 듯 보이듯, 이 그림에서도 시선이 한 글자 주위를 맴돕니다. 그 글자가 하필 마음이라니요. 제목에 얽힌 작가의 속뜻은 알 수 없지만, 밤하늘을 올려다보듯 이 시를 읽어 볼 수 있습니다.</p>
+<blockquote>밤하늘의 무수한 별들이<br>하나의 중심을 두고 회전하듯,<br><br>나의 수천 가지 생각과 수만 가지 감정도<br>하나의 것 — 마음 — 을 중심으로 돌고 있다.<footer>전시를 위한 감상문</footer></blockquote>
+<h2 id=methods>06　나만의 독법을 찾아서</h2>
+<p class=lead>첫 글자를 한 칸만 옮겨도 네 구의 끝 글자가 모두 달라집니다. 이번에는 어디서 시작해 볼까요?</p>
+<p>명나라 강만민은 《선기도시독법》에서 글자를 읽는 방향뿐 아니라 구를 끊고 다시 잇는 순서까지 기록했습니다. 먼저 <b>정독</b>과 <b>한 칸 밀기</b>를 비교한 다음, 중심에서 여러 갈래로 뻗는 <b>방사형</b>을 골라 보세요.</p>
+<div class=methodBox>
+<label for=methodSelect>독법 고르기</label>
+<select id=methodSelect></select>
+<div id=methodSource></div>
+<p id=methodDesc></p>
+<div class=methodGrid>
+<div><svg id=methodMap role=img viewBox="0 0 290 290"></svg><small id=methodPos aria-live=polite></small></div>
+<div><small>흰 점은 각 구의 시작입니다. 구를 누르면 해당 위치가 밝아지고, 다시 누르면 전체가 보입니다.</small><div id=methodLines></div></div></div>
+<div class=methodActions><button id=methodFlip>순서 뒤집기</button><button class=solid id=methodGo>자유 탐색에서 이어 읽기 ↗</button></div>
+<small>이어 읽기를 누르면 자유 탐색에 있던 경로가 이 예시로 바뀝니다.</small>
+</div>
+<h3>색상별 독법　·　다섯 빛깔과 일곱 도면</h3>
+<p>상권의 〈채식〉은 색으로 읽을 구역을 구별합니다. 가령 먹색을 택했다면 네 귀퉁이 중 한 곳을 정하고, 그 안에서 어느 줄을 어느 방향으로 읽을지 고릅니다. 위 도식은 이 구분을 화면에 맞게 옮겼습니다. 본 격자의 색은 전시용으로 다르게 배치했습니다.</p>
+<dl class=inkKey>
+<dt style="--ink:#e58574">홍색</dt><dd>제1~3도. 바깥과 안쪽 테두리, 1·8·15·22·29번째 행과 열을 짚습니다. 제3도에는 두 대각선도 포함됩니다. 도식은 겹치는 곳의 바탕색을 남겼습니다.</dd>
+<dt style="--ink:#939bac">먹색</dt><dd>제4도. 네 모서리의 6 × 6칸입니다. 한 줄을 읽고 바로 아래 줄에서 방향을 바꿔 보세요.</dd>
+<dt style="--ink:#69bfd5">청색</dt><dd>제5도. 위아래 6 × 13칸과 양옆 13 × 6칸입니다. 이웃한 구역의 글자를 빌려 구의 길이를 맞춥니다.</dd>
+<dt style="--ink:#bd98ed">자색</dt><dd>제6도. 중심 주변의 4 × 5칸과 5 × 4칸입니다. 양 끝 열부터 안쪽으로 옮겨 오며 다섯 자씩 읽어 보세요.</dd>
+<dt style="--ink:#e4bc65">황색</dt><dd>제7도. 안쪽 네 모서리의 4 × 4칸과 중심을 감싼 다섯 자씩의 띠입니다. 가운데 3 × 3칸은 비워 둡니다.</dd>
+</dl>
+<h3>직접 해 보기　·　나만의 네 구</h3>
+<p>‘방사형’을 고르고 첫 구 <b>詩興感遠殊浮沉</b>을 눌러 위치를 살펴보세요. 이번에는 나머지 세 구의 순서를 직접 정해 봅니다.</p>
+<ol class=trySteps><li>자유 탐색에서 <b>비우기</b>를 누르고 구절 길이를 <b>7언</b>으로 둡니다.</li><li>心 바로 아래 詩를 누르고 같은 열의 沉을 누르면 첫 구가 채워집니다.</li><li><b>한 칸씩 선택</b>을 켜고 心 옆의 璣를 누른 뒤 다시 끄세요. 오른쪽 深을 누르면 중간을 건너뛰어 둘째 구를 이을 수 있습니다.</li><li>같은 방식으로 두 구를 더 만드세요. 7자씩 4구, 모두 28자가 모이면 각 구의 끝소리와 뜻이 이어지는지 살피고 <b>복사</b>로 남겨 보세요.</li></ol>
+<p><small>독법 이름은 이해를 돕기 위해 붙였습니다. 예시는 《경화연》 제41회 격자에 옮겨 글자가 일부 다릅니다. 대각선 짝짓기와 순서 뒤집기, 직접 만든 경로는 감상 실험입니다. 모든 조합이 전승된 시로 확인되는 것은 아닙니다.</small></p>
+<p><a href="https://zh.wikisource.org/wiki/璇璣圖詩讀法_(四庫全書本)/卷上" target=_blank rel=noopener>《선기도시독법》 상권 · 채식과 독법 1~3 ↗</a><br><a href="https://zh.wikisource.org/wiki/璇璣圖詩讀法_(四庫全書本)/卷下" target=_blank rel=noopener>하권 · 부증 제3도와 독법 4~7 ↗</a></p>
+<p><a href="https://zh.wikisource.org/wiki/鏡花緣/第041回" target=_blank rel=noopener>격자와 독법 · 《경화연》 제41회 ↗</a>　<a href="https://star-gauge.com/" target=_blank rel=noopener>참고 사이트 · Star Gauge ↗</a></p>
+<button class=solid data-poem="0">가운데 여덟 글자부터 읽기</button>
+</div></dialog>
+
+<dialog id=browse><button style="float:right" onclick="$('browse').close()">닫기</button><h2>독법 자료실</h2>
+<select id=collection aria-label="자료 종류"></select><input type=search id=query placeholder="한자 · 한글 독음 · 번호 검색" aria-label=검색>
+<div id=summary></div><details><summary>해설을 읽는 법과 전통 기록 7,958편</summary>
+<p>제1·2도는 각 편의 감상 해설과 구절별 의역을, 제3도는 공통 시구 96개의 풀이와 경로에 따른 비교를 제공합니다. Star Gauge 항목에는 낱말과 행·열의 맥락을 연결한 자동 해설이 포함됩니다. 연결이 모호한 글자 배열은 온전한 시로 번역하지 않았습니다.</p>《선기도시독법》 범례의 3,752편과 4,206편을 합한 7,958편은 시의 집계입니다. 이곳의 목록은 그 전집과 일치한다고 확인되지 않았습니다.
+<p>제1도와 제2도는 상권과 《경화연》 제41회의 첫 구와 끝 구를 참조해 《경화연》 글자로 재구성한 경로입니다. 제3도 실험 목록은 1·8·15·22·29번째 행과 열 및 두 대각선 위의 교점에서 출발합니다. 첫 글자를 빼고 일곱 칸씩 네 번 이동하며 곧바로 되돌아가지 않습니다. 우연히 기종의 전체 집계와 수가 같아도 동일한 시 목록은 아닙니다. 고전의 압운과 문의를 검증하지 않았습니다.</p>
+<p>별도 자료는 Star Gauge의 2026년 2월 공개 자료에서 중복을 제외한 고전 한문 8,085건의 글자 위치를 대조한 것입니다. 짧은 구절과 직사각형 독법도 포함합니다. 중복 위치가 있으면 한 경로만 표시합니다. 영문 번역은 가져오지 않았습니다. 각 목록은 서로 겹칠 수 있습니다.</p>
+<a href="https://zh.wikisource.org/wiki/璇璣圖詩讀法_(四庫全書本)" target=_blank>선기도시독법</a> · <a href="https://zh.wikisource.org/wiki/鏡花緣/第041回" target=_blank>경화연</a> · <a href="https://star-gauge.com/" target=_blank>Star Gauge</a></details>
+<div id=results></div><div class=row><button id=backPage>이전</button><small id=page></small><button id=morePage>다음</button></div></dialog>
+<dialog id=ai><button style="float:right" onclick="$('ai').close()">닫기</button><h2>AI 한시 해석</h2><div id=sample></div><div id=offline></div>
+<p>WebGPU 지원 시 Qwen2.5 3B, 미지원 시 CPU용 1.5B를 사용합니다. CPU 번역은 느리며 휴대폰에서는 메모리 부족으로 중단될 수 있습니다. 처음 실행하면 외부에서 수 GB의 모델을 받습니다. Wi-Fi 연결을 권합니다.</p>
+<button class=solid id=local>기기에서 AI 실행</button><button id=cancelAI hidden>생성 중지</button>
+<div id=answer aria-live=polite></div>
+<details open><summary>ChatGPT로 해석하기</summary>아래 요청을 복사한 뒤 ChatGPT 대화창에 붙여 넣으세요. 선택한 원문과 구절 구분이 포함됩니다.<textarea id=promptText readonly></textarea><button id=copyPrompt>요청 복사</button> <a href="https://chatgpt.com/" target=_blank rel=noopener>ChatGPT 열기 ↗</a></details>
+<small>AI가 만든 번역은 초안입니다. 단편이나 어순이 낯선 경로에서는 뜻과 인물이 잘못 해석될 수 있습니다.</small></dialog>
+<script src=data.js></script><script src=archive.js></script><script src=lex.js></script><script src=app.js></script><script src=selections.js></script><script src=routes.js></script><script src=commentary.js></script><script src=extra.js></script><script src=straight-notes.js></script><script src=gallery.js></script><script src=methods.js></script></html>
