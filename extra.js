@@ -11,7 +11,7 @@ function explain(i,g,offset){
  let p=poems.find(q=>txt(q[2])===txt(path)),h=p&&path.includes(i)?p[4].split('|')[(p===poems[0]?(path.indexOf(i)<3?0:path.indexOf(i)<5?1:2):Math.floor(path.indexOf(i)/p[3]))]:''
  $('lex').innerHTML='<a target=_blank href="https://hanja.dict.naver.com/#/search?query='+encodeURIComponent(c)+'">사전 검색 ↗</a><b>'+c+'</b>　'+dict[c]+'　<small style="display:inline">'+(row+1)+'행 '+(col+1)+'열</small><br>'+(f?'〈'+f+'〉 '+phrases[f]:sense[c]||'기본 뜻을 표시합니다. 이 구절에서의 뜻은 AI 해석으로 확인하세요.')+(h?'<small>이 구절의 풀이 · '+h+'</small>':'')+'<small>'+txt(a)+'　'+txt(a,K)+'</small>'
 }
-function tap(i){clearReadingFocus();if(timer)stop();if(lookup||origin||(!free&&idx===0)){stop();paint([i]);explain(i);return}if(window.linearMode){window.lineAt(i);return}origin=null;pick(i);if(path.includes(i))explain(i)}
+function tap(i){clearReadingFocus();if(timer)stop();if(lookup||origin||(!free&&idx===0)){stop();paint([i]);explain(i);return}if(window.linearMode){window.lineAt(i);return}origin=null;if(strokes){pickStroke(i);return}pick(i);if(path.includes(i))explain(i)}
 function syncView(){if(timer)stop();
  $('sourceNote').replaceChildren();$('lex').replaceChildren()
  if(origin){let [s,n]=origin,a=sets[s][1][n]

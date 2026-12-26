@@ -10,12 +10,13 @@ const poems=[
 ['깊은 못과 모래','↓ ←　안쪽 테두리',ring,7,'우러러보는 어두운 바위산은 높고 험준하고|깊은 못과 겹겹의 벼랑에 그물이 얽혀 있네.|숲에 햇빛이 숨어 꽃의 빛깔마저 가려지고|뜨고 가라앉으며 저마다 흘러 모래에 스러지네.'],
 ['아득한 길','↔　오른쪽 위 · 다섯 자씩',Array.from({length:6},(_,i)=>line(29*(i+1)+26,-1,5)).flat(),5,'헤어진 날을 그리며 한숨 짓네.|길이 아득히 멀어 속마음이 아프네.|그대 없는 방 안 휘장은 쓸쓸하고|밝은 거울 속 얼굴은 곱게 꾸몄네.|구슬은 눈부신 빛을 흩뿌리는데|누구를 위해 이리도 그리워하나.']
 ]
+let strokes=null, startCell=null
 let path=[],free=false,idx=0,korean=false,zoom=100,timer
 const cells=Array.from(C,(ch,i)=>{let e=document.createElement('button'),x=i%29,y=Math.floor(i/29),r=Math.max(Math.abs(x-14),Math.abs(y-14));e.className=r<=1?'green':r===2?'gold':x%7===0||y%7===0?'red':r<7?'blue':'';e.title=ch+' · '+K[i]+' ('+(y+1)+', '+(x+1)+')';e.textContent=ch;e.onclick=()=>tap(i);$('grid').append(e);return e})
 function paint(a=[]){window.drawPath?.(a);let b=new Set(path),h=new Set(a);cells.forEach((e,i)=>{e.classList.toggle('first',(!free||window.linearMode)&&path[0]===i);e.classList.toggle('last',(!free||window.linearMode)&&path.at(-1)===i);e.classList.toggle('sel',b.has(i));e.classList.toggle('mark',h.has(i))})}
 function stop(){clearInterval(timer);timer=null;$('play').textContent='▷ 경로 따라 읽기';document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));paint()}
-function mode(f){document.body.classList.remove("readingArchive","opening");window.leaveLinear?.();stop();free=f;$('chooser').classList.toggle('hidden',f);$('read').classList.toggle('hidden',f);$('free').classList.toggle('hidden',!f);$('guide').classList.toggle('on',!f);$('explore').classList.toggle('on',f);$('hint').textContent=f?'두 지점을 짚어 경로를 이으세요.':'시구를 누르면 글자 위치가 표시됩니다.'}
-function groups(){if(!free&&idx===0)return [path.slice(0,3),path.slice(3,5),path.slice(5)];let n=free?parseInt($('size').value):poems[idx][3];return path.reduce((a,v,i)=>{if(i%n===0)a.push([]);a.at(-1).push(v);return a},[])}
+function mode(f){window.exitStrokes?.();document.body.classList.remove("readingArchive","opening");window.leaveLinear?.();stop();free=f;$('chooser').classList.toggle('hidden',f);$('read').classList.toggle('hidden',f);$('free').classList.toggle('hidden',!f);$('guide').classList.toggle('on',!f);$('explore').classList.toggle('on',f);$('hint').textContent=f?'두 지점을 짚어 경로를 이으세요.':'시구를 누르면 글자 위치가 표시됩니다.'}
+function groups(){if(strokes)return strokes;if(!free&&idx===0)return [path.slice(0,3),path.slice(3,5),path.slice(5)];let n=free?parseInt($('size').value):poems[idx][3];return path.reduce((a,v,i)=>{if(i%n===0)a.push([]);a.at(-1).push(v);return a},[])}
 function focusLine(j){stop();let a=groups()[j];paint(a);$('verses').children[j].classList.add('active');if(zoom>100)cells[a[0]].scrollIntoView({block:'nearest',inline:'nearest'})}
 const locations=['첫 줄 →','첫 줄 ←','맨 오른쪽 열 ↓','마지막 줄 ←','맨 왼쪽 열 ↑','오른쪽 위 ↔ 교차','오른쪽 위 ← 3자씩','안쪽 ↓ 이어서 ←','오른쪽 위 ← 5자씩']
 function reveal(){
@@ -29,7 +30,7 @@ function reveal(){
  })
 }
 function show(i){$('interpret').disabled=false;if(window.restoreView)restoreView();mode(false);idx=(i+poems.length)%poems.length;let [name,t,a,n,tr]=poems[idx];path=a.slice();signatureView();$('title').textContent=name;$('tag').textContent=t;$('count').textContent=(idx+1)+' / '+poems.length;$('list').selectedIndex=idx;$('verses').replaceChildren();groups().forEach((g,j)=>{let e=document.createElement('div');e.className='verse';e.innerHTML='<span class=han>'+txt(g)+'</span><small>'+txt(g,K)+'</small><br>'+tr.split('|')[j];e.onclick=()=>{focusLine(j);explain(g[0],g)};$('verses').append(e)});paint();reveal()}
-function update(){if(window.syncView)syncView();$('hint').textContent=path.length+'자 선택　'+txt(path.slice(-5));paint(path.slice(-1));$('status').textContent=path.length+'자 선택';$('output').replaceChildren();if(!path.length)return;if(origin){renderArchive(...origin);return}let i=poems.findIndex(p=>txt(p[2])===txt(path));if(i>=0){let b=document.createElement('button');b.className='solid';b.textContent=poems[i][0]+' · 풀이 보기';b.onclick=()=>show(i);$('output').append(b)}else $('status').textContent+=' · 일치하는 추천 시 풀이가 없습니다.';for(let a of groups())appendReading(a)}
+function update(){if(window.syncView)syncView();$('hint').textContent=path.length+'자 선택　'+txt(path.slice(-5));paint(path.slice(-1));$('status').textContent=path.length+'자 선택';$('output').replaceChildren();if(strokes){renderStrokes();return}if(!path.length)return;if(origin){renderArchive(...origin);return}let i=poems.findIndex(p=>txt(p[2])===txt(path));if(i>=0){let b=document.createElement('button');b.className='solid';b.textContent=poems[i][0]+' · 풀이 보기';b.onclick=()=>show(i);$('output').append(b)}else $('status').textContent+=' · 일치하는 추천 시 풀이가 없습니다.';for(let a of groups())appendReading(a)}
 function appendReading(a){
  const verse=document.createElement('div')
  verse.className='verse'

@@ -8,6 +8,7 @@ let direction=0,rays=[],cur=0
 window.linearMode=false
 function drawPath(mark=[]){
  if(!free&&idx===0)document.querySelectorAll('#mini button').forEach(b=>b.classList.toggle('lit',mark.includes(+b.dataset.cell)))
+ if(strokes){drawStrokes();return}
  const linear=window.linearMode
  let p=path
  if(p.length>180)p=p.slice(-180)
@@ -86,7 +87,7 @@ $('straight').onclick=()=>{
  $('straight').classList.add('on');$('explore').classList.remove('on');$('linear').classList.remove('hidden')
  resize(100);changeDir(direction)
 }
-$('flip').onclick=()=>{if(window.linearMode)changeDir(direction^1,path);else{path.reverse();update()}}
+$('flip').onclick=()=>{if(strokes){strokes.reverse().forEach(a=>a.reverse());commitStrokes()}else if(window.linearMode)changeDir(direction^1,path);else{path.reverse();update()}}
 $('size').onchange=()=>{update();if(window.linearMode)redrawLine()}
 $('reverse').onclick=()=>{let r=rev(path),n=poems.findIndex(p=>txt(p[2])===txt(r));if(n>=0)show(n);else{mode(true);restoreView();path=r;$('size').value=Math.min(7,poems[idx][3])+'언';update()}}
 window.ready=true

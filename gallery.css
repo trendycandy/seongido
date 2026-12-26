@@ -113,3 +113,19 @@ dialog::backdrop{background:#030715be;backdrop-filter:blur(5px)}
 #free .wordButtons button[aria-pressed=true]{color:#101c32;background:#edd199}
 #free .wordHint{margin:6px 0 0;padding:8px 12px;background:#142238;border-left:2px solid var(--gold);font:15px/1.6 system-ui;color:#f8dcaa;scroll-margin-bottom:18px}
 @media(pointer:coarse){#free .wordButtons button{min-width:clamp(32px,9vw,42px);min-height:44px}}
+#strokeBar,#strokeHelp,#strokeUndo,#strokeMsg{display:none}
+body:has(#explore.on):not(.linear,.readingArchive) #strokeBar{display:block;order:-3;margin-bottom:8px}
+.strokeTools,.strokeRow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#strokeBar button,.strokeRow button{min-height:36px;padding:5px 10px;font:14px system-ui;border:1px solid var(--line);border-radius:6px;color:var(--paper)}
+#strokeBar button[aria-pressed=true],.strokeRow button[aria-pressed=true]{background:#efd098;color:#0b1529}
+.composing #strokeUndo,.composing #strokeHelp,.composing #strokeMsg{display:block}
+#strokeMsg{font-size:14px;color:var(--gold);line-height:1.55;margin-top:6px}
+.composing #oneCell,.composing #freeHelp,.composing #size,.composing #undo{display:none}
+.strokeRow{margin-bottom:6px;gap:4px}
+.strokeRow button{min-width:36px;padding:4px 8px}
+.strokeRow button:first-child{color:var(--stroke);margin-right:auto}
+.strokeRow button[aria-pressed=true]{color:#0b1529}
+.strokeRow button:disabled{opacity:.3}
+#grid button.strokeStart{background:#a5e4da!important;color:#0b1529!important;outline:2px solid #a5e4da;z-index:1}
+.composing #output .verse{border-left:2px solid var(--stroke);padding-left:10px;margin-bottom:10px}
+@media(max-width:420px){.strokeRow button{padding:4px 6px;font-size:13px}}
