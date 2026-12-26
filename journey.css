@@ -1,0 +1,34 @@
+body.inJourney main,#journey[hidden]{display:none}
+#journey{display:grid;grid-template-columns:minmax(0,1.39fr) minmax(0,1fr);gap:5%;width:92%;max-width:1230px;margin:20px auto 44px;align-items:start;font-variant-numeric:tabular-nums}
+.jStage{position:sticky;top:8px;width:min(100%,max(480px,calc(100svh - 145px)));margin:0 auto}
+.jTop,.jRow{display:flex;justify-content:space-between;gap:7px;align-items:center;margin:0 0 10px}
+.jTop,#jType{font:14px/1.6 system-ui;color:var(--sub)}
+.jTop span:first-child,#jType{color:var(--gold)}
+#jFrame{background:radial-gradient(ellipse at center,#1c3050,#0a1428);position:relative;padding:1.75%;border:1px solid #c8a567;outline:1px solid #ac925550;outline-offset:-5px;box-shadow:0 14px 44px #0005}
+#jGrid{display:grid;grid-template-columns:repeat(29,1fr);grid-template-rows:repeat(29,1fr);aspect-ratio:1;container-type:inline-size}
+#jGrid span{display:grid;place-items:center;font:2.64cqw/1 var(--serif);color:#8493aa;min-width:0;min-height:0;border-radius:16%;position:relative}
+#jGrid .ridge{color:#bea575}#jGrid .core{color:#86c0c4}
+#jGrid .passed{background:#b57a394f;color:#ffe3a3}
+#jGrid .lit{background:#ffe6a2;color:#1a2130;box-shadow:0 0 8px #ffda82,0 0 22px #ffb536;z-index:2;transform:scale(1.24)}
+#jThread{position:absolute;inset:1.75%;width:96.5%;height:96.5%;pointer-events:none}
+#jFrame.sealed span:not(.core){opacity:.38}
+#jFrame.sealed .core:not(.lit){color:#ffdfa3;background:#86412388}
+#jFrame.sealed .core.passed:not(.lit){color:#07202b;background:#afe2cf;box-shadow:0 0 13px #f1d28680}
+.jPanel{min-width:0}
+#jRange{width:100%;height:24px;accent-color:var(--gold);cursor:pointer;margin:0 0 6px}
+#journey .jRow :is(button,select){border:1px solid var(--line);border-radius:7px;min-height:39px;padding:6px 8px;flex:1;min-width:0;white-space:nowrap;font-size:14px}
+#journey .jRow #jPlay{flex:2.5;color:#101a2e;background:var(--gold)}
+#journey .jRow #jSpeed{flex:1.5}
+.jRead{margin:22px 0 14px;padding:19px 0;border-block:1px solid var(--line)}
+#jHanja{display:flex;margin:15px 0 5px;gap:1px;flex-wrap:wrap;color:var(--gold);font:clamp(22px,2.6vw,34px)/1.4 var(--serif)}
+#jHanja button{font:inherit;padding:0 .12em;color:#acb8ce;border-radius:5px}
+#jHanja button.done{color:#ffdda0}#jHanja button.now{background:#ffe1a0;color:#0a1529}
+#jHanja.long button{font-size:clamp(16px,1.65vw,21px)}
+#jSound{color:#acbfda;font:15px/1.6 system-ui;letter-spacing:2px}
+#jWord{margin:12px 0 17px;color:#f5d496;font:17px/1.6 var(--serif)}
+#jMeaning{font:19px/1.75 var(--serif);min-height:3.5em;overflow-wrap:anywhere}
+#jTime,#journey details{display:block;color:var(--sub);line-height:1.7;font-size:13px}
+#journey summary{margin:9px 0;cursor:pointer}
+@media(max-width:920px){header{flex-wrap:wrap;gap:10px}header>div{margin:auto}nav{width:100%;justify-content:space-between;gap:0}nav button{padding:8px 5px;font-size:14px}}
+@media(max-width:840px){#journey{display:block;max-width:620px;width:93%;margin-top:10px}.jStage{position:static;width:min(100%,61svh);margin-bottom:6px}.jTop{margin-bottom:5px}.jRead{margin:10px 0;padding:10px 0}#jHanja{margin:6px 0 2px}#jMeaning{font-size:17px}#jWord{margin:5px 0 9px}#jGrid span{font-size:2.8cqw}.jTop{font-size:13px}}
+@media(max-width:490px){nav button{font-size:clamp(11px,3.35vw,14px);padding:8px 3px}#journey .jRow :is(button,select){font-size:13px;padding:5px}.jRow{gap:4px}#jHanja.long button{font-size:4.7vw}#jSound{letter-spacing:1px}}

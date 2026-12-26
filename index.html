@@ -15,8 +15,22 @@ section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;disp
 #grid button.mark{box-shadow:inset 0 0 0 2px #edb74b}
 #scroll.fit{max-height:none;width:min(100%,max(310px,calc(100svh - 245px)));margin:8px auto}
 @media(max-width:840px){#scroll.fit{width:min(100%,max(300px,calc(100svh - 198px)))}#where{font-size:13px;gap:7px}#list{font-size:16px}#chooser{margin-bottom:4px}#hint{font-size:12px}}
-</style><link rel=stylesheet href="gallery.css">
-<header><div><strong><svg width="42" height="42" viewBox="-22 -22 44 44" fill="none" stroke="currentColor"><circle r="16"/><circle r="19" stroke-dasharray="1 4"/><ellipse rx="9" ry="21" transform="rotate(45)"/><path d="M0 -12L2 -2L10 0L2 2L0 12L-2 2L-10 0L-2 -2Z" fill="currentColor"/></svg>선기도</strong> <small>璇 璣 圖</small></div><nav><button onclick="info.showModal();info.scrollTop=0">소개</button><button id=guide class=on>추천 시</button><button id=straight>구역별 직선</button><button id=explore>자유 탐색</button><button id=library>자료실</button></nav></header>
+</style><link rel=stylesheet href="gallery.css"><link rel=stylesheet href="journey.css">
+<header><div><strong><svg width="42" height="42" viewBox="-22 -22 44 44" fill="none" stroke="currentColor"><circle r="16"/><circle r="19" stroke-dasharray="1 4"/><ellipse rx="9" ry="21" transform="rotate(45)"/><path d="M0 -12L2 -2L10 0L2 2L0 12L-2 2L-10 0L-2 -2Z" fill="currentColor"/></svg>선기도</strong> <small>璇 璣 圖</small></div><nav><button onclick="info.showModal();info.scrollTop=0">소개</button><button id=guide class=on>추천 시</button><button id=straight>구역별 직선</button><button id=explore>자유 탐색</button><button id=library>자료실</button><button id="journeyTab">애니메이션</button></nav></header>
+<div id=journey hidden>
+<div class=jStage><div class=jTop><span id=jChapter></span><span id=jIndex></span></div>
+<div id=jFrame><div id=jGrid aria-hidden=true></div><svg id=jThread viewBox="0 0 290 290" aria-hidden=true></svg></div></div>
+<div class=jPanel>
+<input id=jRange type=range aria-label="재생 경로 이동" min=0 value=0>
+<div class=jRow><button id=jPrev aria-label="이전 경로">❮</button><button id=jPlay>▶ 재생</button><button id=jNext aria-label="다음 경로">❯</button><select id=jSpeed aria-label="재생 속도"><option value="0.5">0.5배속</option><option value=1 selected>1배속</option><option value=2>2배속</option><option value=5>5배속</option><option value=10>10배속</option><option value=20>20배속</option></select></div>
+<div class=jRead><div class=jTop><span id=jSource></span><span id=jCount></span></div>
+<div id=jHanja></div><div id=jSound></div><div id=jWord></div><div id=jType></div><div id=jMeaning></div></div>
+<div class=jRow><small id=jTotal></small><select id=jJump aria-label="구간 이동"></select></div>
+<div class=jRow><button id=jHome>처음부터</button><button id=jFinal>중앙 서명으로</button><button id=jDetail>자료실 해설 ↗</button></div>
+<small id=jTime></small>
+<details><summary>애니메이션 읽는 법</summary>가장자리에서 출발해 중심에 가까운 경로로 옮겨 갑니다. 각 칸에서 중심까지의 가로·세로 거리 중 큰 값을 구해 경로별로 평균을 냈습니다. 이 값이 큰 경로부터 보여 주며, 한 경로 안에서는 자료실의 글자 순서를 지킵니다.<br><br>밝은 한 칸은 지금 읽는 글자, 옅은 금빛은 지나온 자리입니다. 구절의 한자를 누르면 그 자리에서 멈춥니다. 이 기기에서 마지막으로 읽은 위치를 기억합니다.<br><br>자료실에는 스타 게이지의 긴 경로와 짧은 구절, 제1·2도 복원 경로와 제3도 규칙 실험이 함께 들어 있습니다. 전통 기록의 7,958편과는 집계 기준이 다릅니다. 의역이 없는 구절은 어휘와 감상 안내로 읽습니다. 마지막 서명은 경로 수에 포함하지 않습니다.</details>
+</div></div>
+
 <main><section><div id=linear class=hidden><div class=row><select id=zone aria-label="구역 선택"></select><select id=track aria-label="직선 선택"></select></div><div id=dirs></div><div id=coord></div></div><div id=chooser><div class=row><select id=list aria-label="추천 시 선택"></select><div class=row><small id=count></small><button id=prev class=arrow aria-label=이전>‹</button><button id=next class=arrow aria-label=다음>›</button></div></div><div id=where></div></div><div class=row><small id=hint>시구를 누르면 글자 위치가 표시됩니다.</small><div class="row zoom"><button id=minus aria-label="축소">−</button><button id=scale style="width:auto;border:none;font:14px system-ui">100%</button><button id=plus aria-label="확대">+</button></div></div>
 <div id="strokeBar">
 <div class="strokeTools"><button id="strokeMode" aria-pressed="false">여러 획 조합</button><button id="strokeUndo" disabled>마지막 획 취소</button></div>
@@ -170,4 +184,4 @@ section{min-width:0}#scroll{max-height:min(80vh,710px)}.tools{margin:12px 0;disp
 <div id=answer aria-live=polite></div>
 <details open><summary>ChatGPT로 해석하기</summary>아래 요청을 복사한 뒤 ChatGPT 대화창에 붙여 넣으세요. 선택한 원문과 구절 구분이 포함됩니다.<textarea id=promptText readonly></textarea><button id=copyPrompt>요청 복사</button> <a href="https://chatgpt.com/" target=_blank rel=noopener>ChatGPT 열기 ↗</a></details>
 <small>AI가 만든 번역은 초안입니다. 단편이나 어순이 낯선 경로에서는 뜻과 인물이 잘못 해석될 수 있습니다.</small></dialog>
-<script src=data.js></script><script src=archive.js></script><script src=lex.js></script><script src=app.js></script><script src=selections.js></script><script src=routes.js></script><script src=commentary.js></script><script src=extra.js></script><script src=straight-notes.js></script><script src=gallery.js></script><script src=methods.js></script><script src=strokes.js></script></html>
+<script src=data.js></script><script src=archive.js></script><script src=lex.js></script><script src=app.js></script><script src=selections.js></script><script src=routes.js></script><script src=commentary.js></script><script src=extra.js></script><script src=straight-notes.js></script><script src=gallery.js></script><script src=methods.js></script><script src=strokes.js></script><script src="journey.js?v=2"></script></html>
